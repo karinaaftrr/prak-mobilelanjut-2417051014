@@ -18,6 +18,7 @@ class Product {
       id: json['id'],
       title: json['title'],
       description: json['description'],
+      // Mengkonversi nilai ke double karena terkadang API mengirimkan integer
       price: json['price'].toDouble(),
       image: json['image'],
     );
