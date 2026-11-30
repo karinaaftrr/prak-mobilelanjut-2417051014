@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/product_provider.dart';
 import '../widgets/product_card.dart';
+import 'location_view.dart';
 import 'product_detail_view.dart';
 
 class ProductListView extends StatefulWidget {
@@ -32,6 +33,18 @@ class _ProductListViewState extends State<ProductListView> {
             icon: const Icon(Icons.refresh),
             onPressed: () {
               context.read<ProductProvider>().fetchProducts();
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.location_on),
+            tooltip: 'Informasi Lokasi',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const LocationView(),
+                ),
+              );
             },
           ),
         ],
