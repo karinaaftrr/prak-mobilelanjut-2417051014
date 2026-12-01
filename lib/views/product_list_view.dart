@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/product_provider.dart';
 import '../widgets/product_card.dart';
 import 'location_view.dart';
+import 'package_demo_view.dart';
 import 'product_detail_view.dart';
 
 class ProductListView extends StatefulWidget {
@@ -43,6 +44,18 @@ class _ProductListViewState extends State<ProductListView> {
                 context,
                 MaterialPageRoute(
                   builder: (_) => const LocationView(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.extension),
+            tooltip: 'Packages & Plugins',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const PackageDemoView(),
                 ),
               );
             },
